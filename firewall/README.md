@@ -11,4 +11,4 @@ Hands-on SOC analyst exercises using FortiOS 7.6.8 in the existing isolated lab.
 | F005 | Suspicious network activity | Planned |
 | F006 | Multi-source firewall investigations extending D009 | Planned |
 
-Evidence consists of selected CLI log fields transcribed from the lab sessions of 28–29 November 2026, plus observations from the GUI. These are excerpts, not complete forensic exports. Screenshots can be added after review. No production readiness or modern IPS coverage is claimed.
+Evidence consists of selected CLI log fields transcribed from the lab sessions of 28–29 November 2026, plus observations from the GUI. These are excerpts, not complete forensic exports. F001 includes a firewall policy screenshot, and F004 includes the IPS monitor and block screenshots. No production readiness or modern IPS coverage is claimed.

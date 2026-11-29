@@ -69,9 +69,17 @@ Times are firewall GUI/CLI event times. Client HTTP date headers were UTC; no pa
 
 Observed IPS GUI fields: type=utm, subtype=ips, eventtype=signature, attack=Eicar.Virus.Test.File, attackid=29844, action=detected, profile=SOC_LAB_EICAR, policyid=4, severity=Information. The complete response reached the client. Detection did not imply prevention.
 
+![F004 — IPS monitor detection](../screenshots/F004-02-ips-monitor-detection.png)
+
+*Monitor test at 10:36:34: Eicar.Virus.Test.File (29844), action=detected, policy 4.*
+
 ### Block mode
 
 The client established TCP and sent its HTTP request but timed out without receiving HTTP response bytes. The IPS GUI recorded action=dropped for the same signature and profile. The analyst identified session 2126 for follow-up and queried the traffic log:
+
+![F004 — IPS block detection](../screenshots/F004-03-ips-block-detection.png)
+
+*Block test at 10:45:39: the same signature and profile, action=dropped, policy 4.*
 
 ```shell
 execute log filter reset
@@ -112,4 +120,4 @@ Windows cleanup instructions: stop and close the temporary HTTP listener and rem
 
 ## Evidence scope
 
-This report records observed CLI excerpts and GUI/client results. Original screenshots were supplied during the lab but are not attached in this change. No production protection claim or live malware execution is made.
+This report records observed CLI excerpts and GUI/client results. The two linked FortiGate screenshots provide visual evidence of monitor and block actions. Client curl results are transcribed from the lab; client screenshots are not included in the repository. No production protection claim or live malware execution is made.
