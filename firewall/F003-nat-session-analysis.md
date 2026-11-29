@@ -61,4 +61,4 @@ time=19:16:31 sessionid=2117 srcip=192.168.246.30 dstip=192.168.245.20 proto=1 a
 Baseline session 1508 had trandisp="noop". The new log proves source translation to port3's address while retaining the original source. No independent endpoint capture was supplied. TCP/PAT attribution requires translated source address/port, destination address/port, protocol and time before extracting the original source. ICMP does not demonstrate TCP port translation.
 
 ## Cleanup
-Restore policy 4 using `set nat disable` under `config firewall policy / edit 4`; restoration was instructed but no confirming output was supplied. Verify before further testing.
+Policy 4 was restored to its original PING-only configuration. The subsequent policy verification on 2026-11-29 showed no enabled NAT, and the F004 HTTP traffic record for session 2126 explicitly recorded `trandisp="noop"`.

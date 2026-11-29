@@ -11,7 +11,7 @@ This repository documents an isolated, authorized Security Operations Center (SO
 | Infrastructure | Mixed VMware/VirtualBox lab with FortiGate segmentation, Wazuh all-in-one, Windows 11 agent, and Sysmon |
 | Detection engineering | **9 exercises (D001–D009)** with tests, rule logic, and limitations |
 | Incident response | **6 investigations (INC-001–INC-006)** with forensic evidence and cleanup |
-| Firewall investigations | **3 validated exercises (F001–F003)**; IPS exercise F004 in progress |
+| Firewall investigations | **4 validated exercises (F001–F004)**; Windows test cleanup confirmation pending |
 | Monitoring | **2 custom Wazuh dashboards, 13 saved panels** |
 | Evidence | **61 screenshots** illustrating telemetry, detection, investigations, and monitoring |
 | ATT&CK | Tactics and techniques mapped to observed lab behaviors |
@@ -111,7 +111,7 @@ Nine documented exercises include the rule design, relevant telemetry, positive/
 
 ## FortiGate Firewall Investigations
 
-The V2 firewall module documents tested segmentation, explicit and implicit denies, live-to-historical session correlation, cumulative versus delta traffic counters, and interface-based SNAT. IPS signature availability is verified; live IPS monitor/block validation remains in progress. Existing syslog integration is documented in D009.
+The V2 firewall module documents tested segmentation, explicit and implicit denies, live-to-historical session correlation, cumulative versus delta traffic counters, and interface-based SNAT. Live IPS monitor/block behavior was validated with a benign EICAR test and correlated with forward traffic session 2126; modern threat coverage is not established. Existing syslog integration is documented in D009.
 
 [Firewall exercises and evidence](/firewall/README.md)
 
