@@ -11,6 +11,7 @@ This repository documents an isolated, authorized Security Operations Center (SO
 | Infrastructure | Mixed VMware/VirtualBox lab with FortiGate segmentation, Wazuh all-in-one, Windows 11 agent, and Sysmon |
 | Detection engineering | **9 exercises (D001–D009)** with tests, rule logic, and limitations |
 | Incident response | **6 investigations (INC-001–INC-006)** with forensic evidence and cleanup |
+| Firewall investigations | **3 validated exercises (F001–F003)**; IPS exercise F004 in progress |
 | Monitoring | **2 custom Wazuh dashboards, 13 saved panels** |
 | Evidence | **61 screenshots** illustrating telemetry, detection, investigations, and monitoring |
 | ATT&CK | Tactics and techniques mapped to observed lab behaviors |
@@ -19,6 +20,7 @@ This repository documents an isolated, authorized Security Operations Center (SO
 
 - [Lab Architecture](/architecture/lab-overview.md)
 - [Detection Engineering](/detections/)
+- [FortiGate Firewall Investigations](/firewall/)
 - [Incident Investigations](/incidents/)
 - [SOC Monitoring Dashboards](/dashboards/README.md)
 - [MITRE ATT&CK Mapping](/mitre-attack/README.md)
@@ -106,6 +108,12 @@ Nine documented exercises include the rule design, relevant telemetry, positive/
 **D008 example:** After collecting Windows Event **5145**, the lab validated a rule correlation for repeated document access requests. A controlled two-file test did not trigger the bulk rule; a ten-file test produced a Level 8 alert from `100171`. An access-check event alone does **not** establish a completed file transfer.
 
 **D009 example:** FortiGate traffic logs are forwarded into Wazuh and decoded with `fortigate-firewall-v5`. Single denied attempts to the Wazuh server are retained as a non-alerting base match, three denied attempts from the same untrusted source within 60 seconds generate a Level 8 correlation alert (`100182`), and a separate Level 12 rule (`100181`) covers accepted traffic from outside the trusted SOC subnet. The accepted-access rule was validated synthetically with `wazuh-logtest`; the repeated-deny rule was validated live end to end.
+
+## FortiGate Firewall Investigations
+
+The V2 firewall module documents tested segmentation, explicit and implicit denies, live-to-historical session correlation, cumulative versus delta traffic counters, and interface-based SNAT. IPS signature availability is verified; live IPS monitor/block validation remains in progress. Existing syslog integration is documented in D009.
+
+[Firewall exercises and evidence](/firewall/README.md)
 
 ## Incident Investigations
 
