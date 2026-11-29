@@ -13,7 +13,7 @@ This repository documents an isolated, authorized Security Operations Center (SO
 | Incident response | **6 investigations (INC-001–INC-006)** with forensic evidence and cleanup |
 | Firewall investigations | **4 validated exercises (F001–F004)**; Windows test cleanup confirmation pending |
 | Monitoring | **2 custom Wazuh dashboards, 13 saved panels** |
-| Evidence | **61 screenshots** illustrating telemetry, detection, investigations, and monitoring |
+| Evidence | **64 screenshots** illustrating telemetry, detection, investigations, and monitoring |
 | ATT&CK | Tactics and techniques mapped to observed lab behaviors |
 
 ## Explore the Project

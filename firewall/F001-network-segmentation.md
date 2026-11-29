@@ -20,6 +20,12 @@ Observed with `show firewall policy`, in evaluation order:
 
 All explicit policies had `logtraffic all`. Traffic enters port2 and exits port3 for these tests.
 
+### Visual evidence
+
+![F001 — Firewall policy order and network segmentation](../screenshots/F001-01-firewall-policies.png)
+
+*The policy view shows explicit denial to Wazuh, permitted ICMP and RDP to Windows, and the implicit deny. NAT is disabled on the two allow policies. Implicit-deny logging is shown as disabled in this snapshot; the later logging validation is documented in F002.*
+
 ## Validation
 | Test | Observed outcome |
 |---|---|
