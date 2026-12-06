@@ -1,6 +1,6 @@
 # Lessons Learned — SOC Home Lab
 
-This document reflects on the **entire SOC Home Lab project**: infrastructure deployment, Windows/Sysmon telemetry, eight detection-engineering exercises (D001–D008), six incident investigations (INC-001–INC-006), two Wazuh monitoring dashboards, response verification, and portfolio documentation.
+This document reflects on the **entire SOC Home Lab project**: infrastructure deployment, Windows/Sysmon telemetry, nine documented detection-engineering exercises (D001–D009), seven incident investigations (INC-001–INC-007), two Wazuh monitoring dashboards, response verification, and portfolio documentation.
 
 The goal is to explain **what was learned, what did not work as expected, and how the evidence changed the investigation or detection approach**. This is a retrospective on completed, authorized lab work—not a claim of production SOC coverage or a separate threat-hunting phase.
 
@@ -82,7 +82,7 @@ Tight conditions reduce noise but may miss alternative execution paths, slower a
 
 **Lesson:** Document detection logic, event prerequisites, grouping fields, thresholds, intended exclusions, and blind spots with the rule—not just its XML and the resulting screenshot.
 
-## 4. Incident Investigation — INC-001 to INC-006
+## 4. Incident Investigation — INC-001 to INC-007
 
 Investigations required moving from an alert to a defensible conclusion through evidence collection, timeline reconstruction, user/process context, and a response decision.
 
@@ -94,6 +94,7 @@ Investigations required moving from an alert to a defensible conclusion through 
 | [INC-004 — Suspicious SMB File Access](/incidents/INC-004-smb-file-access/investigation.md) | Local Windows logs, SMB traffic, Wazuh archives, and custom rule results exposed and helped close a **telemetry/detection visibility gap**. |
 | [INC-005 — Windows Service Persistence](/incidents/INC-005-service-persistence/investigation.md) | Event **7045** established service installation, not successful persistence. Automatic startup initially timed out (System **7009/7000**); delayed automatic start was subsequently validated after reboot. |
 | [INC-006 — Multi-Stage Intrusion](/incidents/INC-006-multi-stage-intrusion/investigation.md) | Linking RDP, service-binary modification, SYSTEM-context process lineage, account and group changes, registry-hive copies, and SMB activity was stronger than treating each alert in isolation. |
+| [INC-007 — C2 Investigation](/incidents/INC-007-c2-beaconing-and-defense-evasion/investigation.md) | HTTP beacon analysis, exact process GUID correlation, and Defender log collection remediation validated with EICAR. Five of eight direct-parent alert matches had valid GUIDs; three had all-zero GUIDs. |
 
 ### Three practices made the investigations more reliable
 
@@ -197,6 +198,16 @@ These are **future possibilities, not completed features**:
 - Introduce measurement of alert triage effort or false-positive rates if the lab is expanded.
 
 ---
+
+## 9. Follow-up — F005 and INC-007
+
+- **Network permission is not compromise:** an allowed firewall record is separate from a successful application exchange; repeated beacons need corroborating endpoint context. See [F005](/firewall/F005-suspicious-network-activity.md).
+- **Attribution is not detection:** rule 100202 alerted on all five GUID-confirmed encoded direct-child processes in the sample; three additional PID-only alerts had unavailable parent GUIDs. Alert count is not task count.
+- **Source collection is a prerequisite:** Defender local events existed before the SIEM collected them. Checking the actual structured channel avoided false text matches. Adding the EventChannel and validating native 5007 events plus an EICAR 1116/1117 pair established recovery of monitoring.
+- **Change context matters:** ordinary Defender diagnostic changes and security exclusions can share Event 5007. Review values rather than treating every configuration event as malicious.
+- **Evidence boundaries:** the exact live rule-ID lineage from 100110 to 100202, automated beacon detection, and some final eradication checks were not established. Preserve those limitations rather than reporting unsupported success.
+
+[Full investigation and evidence inventory](/incidents/INC-007-c2-beaconing-and-defense-evasion/investigation.md)
 
 ## Final Reflection
 

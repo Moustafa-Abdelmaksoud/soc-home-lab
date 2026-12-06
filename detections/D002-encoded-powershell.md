@@ -345,3 +345,19 @@ Instead, `ParentImage` is retained for investigation and future detection enrich
 - An event may trigger other built-in SIEM rules even when a specific custom rule does not match.
 - Parent processes and user context are valuable for investigation without necessarily being required detection conditions.
 - Encoded PowerShell activity warrants investigation but does not automatically indicate malicious behavior.
+
+---
+
+## Follow-up adversary-emulation validation — 5 December 2026
+
+[INC-007](/incidents/INC-007-c2-beaconing-and-defense-evasion/investigation.md) observed Wazuh rule **100202** on encoded PowerShell processes generated during a controlled CALDERA exercise. This report's original rule 100110, XML and positive/negative test results are retained unchanged; the live configuration proving rule-ID equivalence was not supplied.
+
+| Evidence | Result |
+|---|---|
+| Indexed rule 100202 alerts (agent 001, selected 24 h) | 16 |
+| Direct-parent PID 9048 matches | 8 |
+| Exact nonzero parent GUID matches | 5 |
+| Encoded direct-child processes with exact GUID producing rule 100202 | 5/5 |
+| Zero parent GUID direct-parent matches | 3/8 |
+
+This validates the observed encoded PowerShell detection behavior in the specific test, not all obfuscation variants or a regression test of rule 100110. Multiple process alerts may represent one task. Three PID-only matches were treated as probable attribution rather than confirmed lineage. See the incident report for the evidence inventory and remaining limitations.
