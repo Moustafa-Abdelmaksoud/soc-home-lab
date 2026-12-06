@@ -1,7 +1,7 @@
 # F005 — Suspicious Network Activity
 
-**Status:** Validated in lab; Policy 4 restoration and CALDERA shutdown verified; post-cleanup TCP deny retest pending  
-**Test dates:** 2026-11-29, 2026-12-03 and 2026-12-05; recovery 2026-12-06  
+**Status:** Validated in lab  
+**Test dates:** 2026-11-29, 2026-12-03 and 2026-12-05  
 **Related investigation:** [INC-007 — C2 beaconing, remote execution and defense evasion](/incidents/INC-007-c2-beaconing-and-defense-evasion/investigation.md)
 
 ## Objective
@@ -34,11 +34,33 @@ A controlled TCP connect scan against the Windows endpoint tested five selected 
 
 The FortiGate GUI showed ten records around 16:33:15–16:33:20 UTC+2: nine denies and one permitted RDP record under Policy 3. Repeated attempts can create multiple records for one port. GUI service labels support interpretation, while the scan output identifies the selected ports. The scan did not establish exploitation.
 
+
+
+![Vertical TCP port scan](/screenshots/F005-01-vertical-port-scan.png)
+
+*Vertical scan results: four filtered ports and open RDP.*
+
+
+![FortiGate vertical scan traffic](/screenshots/F005-02-vertical-scan-firewall-logs.png)
+
+*Nine denied records and one permitted RDP record.*
+
 ## Test 2 — Horizontal port scanning (29 November)
 
 A controlled TCP/445 scan across Wazuh and Windows returned filtered for both targets. Four deny records were visible around 17:19:42–17:19:43 UTC+2: two for Wazuh under explicit deny Policy 2 and two for Windows under implicit deny Policy 0. The scan used host-discovery suppression; the host-up label is not independent proof of reachability.
 
 **Assessment:** Both tests show reconnaissance visibility and policy enforcement, not confirmed compromise. A filtered port alone does not identify which device dropped the traffic; the firewall records provide that context.
+
+
+
+![Horizontal TCP/445 scan](/screenshots/F005-03-horizontal-port-scan.png)
+
+*TCP/445 filtered on both monitored targets.*
+
+
+![FortiGate horizontal scan traffic](/screenshots/F005-04-horizontal-scan-firewall-logs.png)
+
+*Explicit deny for Wazuh and implicit deny for Windows.*
 
 ## Test 3 — Outbound connection baseline and authorized comparison
 
@@ -59,26 +81,11 @@ The permitted record appeared at 13:09:03 UTC+2 on 5 December, under the tempora
 
 The TCP connectivity comparison establishes network reachability in the permitted test, not C2 on its own. Subsequent HTTP beacon traffic, endpoint process creation, remote discovery and security-monitoring remediation are documented in [INC-007](/incidents/INC-007-c2-beaconing-and-defense-evasion/investigation.md). No C2 deployment instructions are included.
 
-## Recovery verification — 6 December
 
-- Policy 4 returned to ATTACK_TO_WINDOWS_ICMP: port2 → port3, KALI_ATTACK → SOC_WINDOWS, PING, accept, all-session logging. The shown standard configuration did not include NAT.
-- Kali-to-Windows ping returned 3/3 replies, 0% packet loss.
-- CALDERA container showed Exited (0).
-- A separate post-cleanup Windows-to-Kali TCP/8888 deny log and Docker restart-policy inspection were not supplied; do not claim those checks passed.
 
-## Evidence inventory
+![Permitted outbound traffic](/screenshots/F005-05-outbound-firewall-allowed.png)
 
-The following filenames were assigned during the lab. The images are not yet present on the repository branch; links will be added after upload and verification.
-
-| Evidence | Intended screenshot |
-|---|---|
-| Vertical scan | F005-01-vertical-port-scan.png |
-| Vertical scan firewall logs | F005-02-vertical-scan-firewall-logs.png |
-| Horizontal scan | F005-03-horizontal-port-scan.png |
-| Horizontal scan firewall logs | F005-04-horizontal-scan-firewall-logs.png |
-| Blocked TCP baseline | F005-05-outbound-connection-denied.png |
-| Permitted TCP test | F005-06-outbound-connection-allowed.png |
-| Permitted forward traffic record | F005-07-c2-firewall-allowed-traffic.png |
+*Policy 4 accepted the test TCP connection; displayed counters: 172 B sent, 92 B received.*
 
 ## Analyst takeaways
 

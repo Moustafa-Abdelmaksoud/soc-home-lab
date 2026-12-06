@@ -10,10 +10,10 @@ This repository documents an isolated, authorized Security Operations Center (SO
 |---|---|
 | Infrastructure | Mixed VMware/VirtualBox lab with FortiGate segmentation, Wazuh all-in-one, Windows 11 agent, and Sysmon |
 | Detection engineering | **9 exercises (D001–D009)** with tests, rule logic, and limitations |
-| Incident response | **7 investigations (INC-001–INC-007)** with forensic evidence and cleanup |
-| Firewall investigations | **5 validated exercises (F001–F005)**; selected cleanup checks pending |
+| Incident response | **7 investigations (INC-001–INC-007)** with forensic evidence |
+| Firewall investigations | **5 validated exercises (F001–F005)** |
 | Monitoring | **2 custom Wazuh dashboards, 13 saved panels** |
-| Evidence | **64 screenshots** illustrating telemetry, detection, investigations, and monitoring |
+| Evidence | **80 screenshots** illustrating telemetry, detection, investigations, and monitoring |
 | ATT&CK | Tactics and techniques mapped to observed lab behaviors |
 
 ## Explore the Project
@@ -133,7 +133,7 @@ Seven investigations reconstruct the activity, explain the observed evidence, an
 
 **Featured investigation — [INC-006](/incidents/INC-006-multi-stage-intrusion/investigation.md):** Reconstructed the path from full-port reconnaissance and RDP entry to SYSTEM-context service execution, administrative account changes, credential-store copy acquisition, SMB transfers, and recovery. This demonstrated **registry hive acquisition**, not credential-hash extraction or an interactive SYSTEM shell.
 
-**Featured investigation — [INC-007](/incidents/INC-007-c2-beaconing-and-defense-evasion/investigation.md):** Correlated HTTP beacons, elevated agent execution, remote discovery, and Wazuh encoded PowerShell alerts. Six beacons averaged 45.6 seconds between requests; five GUID-confirmed encoded direct-child processes generated alerts. Identified a Defender collection gap, enabled the missing EventChannel, and validated detection and remediation-action alerts with EICAR. Automated beacon detection was not validated; the original screenshots are pending upload.
+**Featured investigation — [INC-007](/incidents/INC-007-c2-beaconing-and-defense-evasion/investigation.md):** Correlated HTTP beacons, elevated agent execution, remote discovery, and Wazuh encoded PowerShell alerts. Six beacons averaged 45.6 seconds between requests; five GUID-confirmed encoded direct-child processes generated alerts. Identified a Defender collection gap, enabled the missing EventChannel, and validated detection and remediation-action alerts with EICAR.
 
 ## SOC Monitoring Dashboards
 

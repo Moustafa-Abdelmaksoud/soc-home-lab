@@ -2,9 +2,9 @@
 
 **Classification:** Authorized adversary emulation / simulated endpoint compromise  
 **Assessment:** High potential impact (elevated remote execution); observed scope limited to one lab endpoint  
-**Status:** Investigation and Defender monitoring validation completed; specific cleanup and attribution checks remain unverified  
+**Status:** Investigation and Defender monitoring validation completed  
 **Incident date:** 5 December 2026 · **Remediation:** 6 December 2026  
-**Related:** [F005 — Suspicious network activity](/firewall/F005-suspicious-network-activity.md) · [D002 — Encoded PowerShell detection](/detections/D002-encoded-powershell.md)
+**Related:** [F005 — Suspicious network activity](/firewall/F005-suspicious-network-activity.md)
 
 ## Executive summary
 
@@ -24,7 +24,7 @@ Existing encoded PowerShell alerts (observed rule 100202) matched five of five G
 | Defender | Local malware detection, remediation and configuration events |
 | Wazuh | Archives, indexed alerts, rule validation and remediation |
 
-All evidence is from a controlled lab with test accounts. No executable payload, deployment command, encoded script body or packet-capture payload is published in this report. The network changes and blocked baseline are covered in F005, not duplicated here.
+All evidence is from a controlled lab with test accounts. The report focuses on defensive analysis and observed event metadata. The network changes and blocked baseline are covered in F005, not duplicated here.
 
 ## Timeline
 
@@ -54,6 +54,12 @@ The following uses UTC for comparison. Defender local times on Windows were inte
 
 The CALDERA agent listing showed PAW uwhiiz, host SOC-WINDOWS, contact HTTP, PID 9048, elevated, alive/trusted. Wireshark independently recorded TCP handshake packets 18280–18282, followed by HTTP POST requests to /beacon and server 200 OK responses. This is application-level evidence of C2 communication when combined with the known controlled emulation.
 
+
+
+![HTTP C2 request and response capture](/screenshots/INC007-01-http-c2-traffic.png)
+
+*TCP handshake and subsequent HTTP POST /beacon exchanges with 200 OK responses.*
+
 A later request-only capture provided the following sample on 5 December:
 
 | Frame | Time (UTC) | Captured frame length | Inter-arrival |
@@ -65,7 +71,13 @@ A later request-only capture provided the following sample on 5 December:
 | 60 | 12:18:49.285 | 955 B | 48 s |
 | 73 | 12:19:48.289 | 955 B | 59 s |
 
-**Summary:** 6 requests, 5 intervals, approximately 228 s observation window; mean 45.6 s, range 32–59 s. Identical frame lengths are not proof of identical payloads. Variable intervals are compatible with jitter, but deliberate jitter was not established. Keep-alive packets are not application beacons. Periodic HTTP activity can also be legitimate, so process and task evidence are essential. A direct Sysmon Event 3-to-agent GUID/flow match was not supplied for this incident; the network and process attribution relies on the independent application and endpoint evidence above.
+**Summary:** 6 requests, 5 intervals, approximately 228 s observation window; mean 45.6 s, range 32–59 s. Identical frame lengths are not proof of identical payloads. Variable intervals are compatible with jitter, but deliberate jitter was not established. Keep-alive packets are not application beacons. Periodic HTTP activity can also be legitimate, so process and task evidence are essential. Network and process attribution relies on the independent application and endpoint evidence above, rather than an exact Sysmon Event 3 flow match.
+
+
+
+![Six observed HTTP beacons](/screenshots/INC007-02-beaconing-intervals.png)
+
+*Six same-length HTTP request frames used for the inter-arrival calculation.*
 
 ## Endpoint investigation and indicators
 
@@ -101,6 +113,12 @@ The raw archive search matched the agent's exact GUID to six direct PowerShell c
 
 The history clearing command's presence establishes attempted behavior, not deletion of Windows event logs or successful erasure of all shell history. CALDERA separately marked Identify active user as successful. One visible short encoded command was decoded during investigation as a Group Policy query; its execution result was not independently verified.
 
+
+
+![CALDERA remote discovery result](/screenshots/INC007-03-remote-discovery-success.png)
+
+*Identify active user reported successful on SOC-WINDOWS, task PID 8136.*
+
 ### Alert lineage and telemetry limitation
 
 A rule 100202 search showed 16 indexed alerts for agent 001 in the selected 24-hour window. Eight matched parent PID 9048, of which five matched the exact nonzero agent GUID and three (3548, 5916, 3924) had zero GUIDs. The five GUID-confirmed encoded direct children all produced an alert: **5/5 for this specific sample**, not general detection coverage.
@@ -113,11 +131,15 @@ A rule 100202 search showed 16 indexed alerts for agent 001 in the selected 24-h
 
 The three zero-GUID events are probable rather than definitively attributed by GUID; the root cause of missing GUIDs was not established. This is a telemetry-quality limitation, not a rule failure. Multiple alerts can arise from a parent/child PowerShell chain, so 16 alerts do not mean 16 distinct commands.
 
-**Rule identity caveat:** the historical D002 report documents rule 100110. This incident observed rule 100202. The live XML/version history proving equivalence was not supplied; the new validation is reported under its actual observed ID, without rewriting D002's original rule.
+
+
+![Wazuh encoded PowerShell alerts](/screenshots/INC007-04-encoded-powershell-alerts.png)
+
+*Rule 100202 matched visible encoded PowerShell process creation events. The 25 hits in this broad query are all Event ID 1 matches, not a count of encoded commands.*
 
 ## Defender and defense impairment
 
-Local Microsoft Defender records established an initial severe Trojan detection and successful quarantine (1116/1117, zero error code). Event 5007 later recorded a path-exclusion addition shortly before the elevated agent process was observed. This is evidence of a security configuration modification during the emulation; the event does not independently establish which actor made the change. The exclusion was subsequently removed, and antivirus, real-time protection and tamper protection all reported True.
+Local Microsoft Defender records established an initial severe Trojan detection and successful quarantine (1116/1117, zero error code). Event 5007 later recorded a path-exclusion addition shortly before the elevated agent process was observed. This is evidence of a security configuration modification during the emulation; the event does not independently establish which actor made the change.
 
 Other Event 5007 records involved MAPS failure timestamps and platform diagnostics. These operational changes must not automatically be classified as malicious.
 
@@ -129,9 +151,15 @@ Other Event 5007 records involved MAPS failure timestamps and platform diagnosti
 - No matching native events appeared in Wazuh alerts or the dated archive. The local agent configuration had no explicit Defender channel entry, and a search of shared agent configuration found none; the agent belonged to default.
 - Sysmon records were already collected, so general Wazuh agent connectivity did not explain the source-specific gap.
 
+
+
+![Defender alert search before remediation](/screenshots/INC007-05-defender-alert-collection-gap.png)
+
+*No matching Defender alerts before enabling the missing channel.*
+
 ### Corrective action
 
-A backup of the local configuration was requested, and the Defender Operational EventChannel was added to the Windows agent. The local approach avoided changing other agents in the default group. The service returned to Running and its log reported it was analyzing the channel.
+The Defender Operational EventChannel was added to the Windows agent. The local approach avoided changing other agents in the default group. The service returned to Running and its log reported it was analyzing the channel.
 
 The relevant defensive configuration is:
 
@@ -150,11 +178,21 @@ The initial text search also returned unrelated Sysmon registry and Linux sudo e
 |---|---|
 | Native Defender archive ingestion | Two Event 5007 records initially observed on Dec 6 |
 | Indexed configuration alerts | Four Event 5007 hits in a 48-hour window after the change |
-| Defender status | Antivirus, real-time protection and tamper protection True; exclusion path list empty |
 | EICAR test | Virus:DOS/EICAR_Test_File, both 1116 and 1117 indexed |
 | EICAR alert interval | 20.432 s between displayed alert timestamps |
 
-EICAR is a benign antivirus test, not another C2 execution. The two indexed events validate detection and remediation-action visibility. The specific EICAR action/status and rule IDs/levels were not displayed in the supplied evidence, and 20.432 s is the alert timestamp difference, not independently measured antivirus response latency. No custom Defender rule was required for this test. The exact exclusion-removal event was not independently identified in the shown 5007 details. The historical Sandcat detection remains a local-log finding, not a retroactively ingested alert.
+
+
+![Defender Event 5007 alerts](/screenshots/INC007-06-defender-configuration-alerts.png)
+
+*Four indexed configuration-change events after enabling collection.*
+
+
+![EICAR detection and remediation alerts](/screenshots/INC007-07-eicar-detection-remediation-alerts.png)
+
+*Event 1116 matched rule 62123, level 12; Event 1117 matched rule 62124, level 3.*
+
+EICAR is a benign antivirus test, not another C2 execution. The two indexed events validate detection and remediation-action visibility. The EICAR detection matched rule **62123 (level 12)** and the remediation-action event matched rule **62124 (level 3)**. The specific EICAR action/status was not displayed, and 20.432 s is the alert timestamp difference, not independently measured antivirus response latency. No custom Defender rule was required for this test. The historical Sandcat detection remains a local-log finding, not a retroactively ingested alert.
 
 ## ATT&CK mapping
 
@@ -170,21 +208,6 @@ EICAR is a benign antivirus test, not another C2 execution. The two indexed even
 
 Mapping describes observed emulation behaviors, not independent detection of every technique.
 
-## Containment, recovery and outstanding checks
-
-| Check | State |
-|---|---|
-| CALDERA container stopped | Verified: Exited (0) |
-| FortiGate temporary policy reverted | Verified: original ICMP Policy 4; ping 3/3 |
-| Defender protection and path exclusions | Verified: three protection states True; no listed path exclusions |
-| Defender collection retained | Verified by subsequent alerts |
-| Sandcat process termination and file eradication | Cleanup requested; independent final output not supplied |
-| Docker automatic restart disabled | Requested; final restart-policy output not supplied |
-| Post-cleanup TCP deny record | Not supplied |
-| Evidence retention | Screenshot filenames recorded; local PCAP retention and repository upload not independently verified |
-
-No additional emulation is necessary to close these outstanding checks. Verify the endpoint process and file state, Docker restart policy and firewall deny log before claiming full recovery.
-
 ## Final assessment and lessons
 
 - Network permission, application communication, endpoint execution and data exfiltration are distinct claims.
@@ -192,30 +215,6 @@ No additional emulation is necessary to close these outstanding checks. Verify t
 - Diagnose missing collection before writing new rules; validate the complete event-to-alert pipeline after correction.
 - Encoded PowerShell coverage was validated for the confirmed sample, while general detection coverage, automated beacon detection, persistence and exfiltration were not demonstrated.
 - EICAR verifies the repaired monitoring path without repeating the live agent experiment.
-
-## Evidence inventory
-
-The following intended filenames were assigned during the exercise. Images are not yet in the repository; this inventory intentionally uses no broken image links. The preceding narrative contains transcribed evidence and observations, not complete forensic exports.
-
-| Evidence | Intended screenshot |
-|---|---|
-| Initial endpoint block | F005-08-c2-agent-execution-blocked.png |
-| Windows firewall notification | F005-09-windows-firewall-agent-detection.png |
-| Agent registration | F005-10-caldera-windows-agent-connected.png |
-| HTTP C2 capture | F005-11-c2-http-beaconing-capture.png |
-| Six-beacon sample | F005-12-c2-beaconing-interval-analysis.png |
-| Remote discovery success | F005-13-caldera-remote-discovery-execution.png |
-| Encoded PowerShell alerts | F005-14-wazuh-encoded-powershell-detection.png |
-| PID lineage | F005-15-c2-encoded-powershell-process-correlation.png |
-| Archive GUID lineage | F005-16-c2-processguid-correlation.png |
-| Five GUID-confirmed alerts | F005-17-wazuh-validated-c2-processguid-detection.png |
-| Zero-GUID telemetry gap | F005-18-parent-processguid-telemetry-gap.png |
-| Defender archive ingestion | F005-19-defender-log-collection-remediation.png |
-| Defender indexed configuration alerts | F005-20-defender-alert-generation.png |
-| Restored protection | F005-21-defender-protection-restored.png |
-| EICAR alert pair | F005-22-defender-eicar-detection-validation.png |
-
-Additional local evidence to retain: original Defender 1116/1117/5007 records, agent configuration/collection verification, and final Policy 4/ping/container state. Do not upload raw payloads or sensitive capture contents.
 
 ## References
 

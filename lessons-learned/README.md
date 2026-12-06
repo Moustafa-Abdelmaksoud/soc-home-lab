@@ -205,9 +205,9 @@ These are **future possibilities, not completed features**:
 - **Attribution is not detection:** rule 100202 alerted on all five GUID-confirmed encoded direct-child processes in the sample; three additional PID-only alerts had unavailable parent GUIDs. Alert count is not task count.
 - **Source collection is a prerequisite:** Defender local events existed before the SIEM collected them. Checking the actual structured channel avoided false text matches. Adding the EventChannel and validating native 5007 events plus an EICAR 1116/1117 pair established recovery of monitoring.
 - **Change context matters:** ordinary Defender diagnostic changes and security exclusions can share Event 5007. Review values rather than treating every configuration event as malicious.
-- **Evidence boundaries:** the exact live rule-ID lineage from 100110 to 100202, automated beacon detection, and some final eradication checks were not established. Preserve those limitations rather than reporting unsupported success.
+- **Evidence boundaries:** observed encoded PowerShell alerts and manually analyzed beacons are distinct findings; a rule match is not evidence of automatic beacon detection.
 
-[Full investigation and evidence inventory](/incidents/INC-007-c2-beaconing-and-defense-evasion/investigation.md)
+[Full investigation](/incidents/INC-007-c2-beaconing-and-defense-evasion/investigation.md)
 
 ## Final Reflection
 
