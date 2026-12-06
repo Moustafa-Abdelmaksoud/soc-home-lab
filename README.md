@@ -10,10 +10,10 @@ This repository documents an isolated, authorized Security Operations Center (SO
 |---|---|
 | Infrastructure | Mixed VMware/VirtualBox lab with FortiGate segmentation, Wazuh all-in-one, Windows 11 agent, and Sysmon |
 | Detection engineering | **9 exercises (D001–D009)** with tests, rule logic, and limitations |
-| Incident response | **6 investigations (INC-001–INC-006)** with forensic evidence and cleanup |
-| Firewall investigations | **4 validated exercises (F001–F004)**; Windows test cleanup confirmation pending |
+| Incident response | **7 investigations (INC-001–INC-007)** with forensic evidence |
+| Firewall investigations | **5 validated exercises (F001–F005)** |
 | Monitoring | **2 custom Wazuh dashboards, 13 saved panels** |
-| Evidence | **64 screenshots** illustrating telemetry, detection, investigations, and monitoring |
+| Evidence | **80 screenshots** illustrating telemetry, detection, investigations, and monitoring |
 | ATT&CK | Tactics and techniques mapped to observed lab behaviors |
 
 ## Explore the Project
@@ -58,7 +58,7 @@ SOC-WINDOWS              Wazuh
         +--------------------+
 ```
 
-Kali retains a separate NAT interface for Internet access, so FortiGate currently enforces **attack-zone-to-internal-SOC traffic**, not all Kali Internet traffic.
+The baseline architecture includes a separate Kali NAT interface for Internet access. FortiGate enforces the routed lab boundary, not every possible Internet path. For INC-007, the direct Internet adapters/routes on Windows and Kali were removed during testing; this does not establish absolute isolation from the physical host.
 
 [Detailed architecture](/architecture/lab-overview.md)
 
@@ -113,11 +113,13 @@ Nine documented exercises include the rule design, relevant telemetry, positive/
 
 The V2 firewall module documents tested segmentation, explicit and implicit denies, live-to-historical session correlation, cumulative versus delta traffic counters, and interface-based SNAT. Live IPS monitor/block behavior was validated with a benign EICAR test and correlated with forward traffic session 2126; modern threat coverage is not established. Existing syslog integration is documented in D009.
 
+[F005](/firewall/F005-suspicious-network-activity.md) extends the module with vertical/horizontal scan analysis and blocked-versus-permitted outbound connectivity. The associated multi-source C2 investigation is kept separate in INC-007.
+
 [Firewall exercises and evidence](/firewall/README.md)
 
 ## Incident Investigations
 
-Six investigations reconstruct the activity, explain the observed evidence, and document remediation and verification.
+Seven investigations reconstruct the activity, explain the observed evidence, and document remediation and verification.
 
 | Incident | Scenario | Report |
 |---|---|---|
@@ -127,8 +129,11 @@ Six investigations reconstruct the activity, explain the observed evidence, and 
 | INC-004 | SMB file access and telemetry coverage gap | [Investigation](/incidents/INC-004-smb-file-access/investigation.md) |
 | INC-005 | Windows service persistence | [Investigation](/incidents/INC-005-service-persistence/investigation.md) |
 | INC-006 | Multi-stage intrusion: RDP, service abuse, account changes, registry hive copies, SMB | [Investigation](/incidents/INC-006-multi-stage-intrusion/investigation.md) |
+| INC-007 | HTTP C2 beaconing, remote discovery, encoded PowerShell and Defender monitoring remediation | [Investigation](/incidents/INC-007-c2-beaconing-and-defense-evasion/investigation.md) |
 
 **Featured investigation — [INC-006](/incidents/INC-006-multi-stage-intrusion/investigation.md):** Reconstructed the path from full-port reconnaissance and RDP entry to SYSTEM-context service execution, administrative account changes, credential-store copy acquisition, SMB transfers, and recovery. This demonstrated **registry hive acquisition**, not credential-hash extraction or an interactive SYSTEM shell.
+
+**Featured investigation — [INC-007](/incidents/INC-007-c2-beaconing-and-defense-evasion/investigation.md):** Correlated HTTP beacons, elevated agent execution, remote discovery, and Wazuh encoded PowerShell alerts. Six beacons averaged 45.6 seconds between requests; five GUID-confirmed encoded direct-child processes generated alerts. Identified a Defender collection gap, enabled the missing EventChannel, and validated detection and remediation-action alerts with EICAR.
 
 ## SOC Monitoring Dashboards
 
