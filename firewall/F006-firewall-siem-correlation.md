@@ -36,6 +36,10 @@ Wazuh Discover filter: `rule.id:100231 AND data.test_mode:"historical_replay"`.
 
 The final dashboard view showed two indexed alerts with their session IDs, IP addresses, process image, PID, command line and matched status.
 
+![F006 — Two automatically enriched firewall session alerts in Wazuh Discover](../screenshots/F006-final-automated-enrichment-dashboard.png)
+
+*Final historical replay validation: two matched sessions (1847 and 1912).*
+
 ## Limitations
 
 This is a lab implementation validated with historical replay, not a new live attack test or a production-ready correlation engine. The 900-second threshold is lab-specific. Production-scale performance and state retention were not validated; deduplication applies to enriched alerts, not original firewall alerts.
