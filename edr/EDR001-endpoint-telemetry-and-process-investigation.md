@@ -18,6 +18,10 @@ Deploy an EDR platform, verify Windows process telemetry, and investigate parent
 
 Fleet showed the agent as Healthy. Process events were visible in Discover in the `logs-endpoint.events.process-default` data stream after executing benign commands such as `whoami.exe` and `ipconfig.exe`.
 
+![Elastic Agent health in Fleet](../screenshots/EDR001-01-elastic-agent-healthy.png)
+
+*Figure 1 — Fleet agent health, documenting the enrollment and connectivity validation.*
+
 Example KQL search:
 
 ```text
@@ -25,6 +29,10 @@ host.name : "soc-windows" AND agent.type : "endpoint" AND process.name : "whoami
 ```
 
 Useful fields include `process.name`, `process.pid`, `process.command_line`, `process.parent.name`, `process.entity_id` and `user.name`.
+
+![Endpoint process telemetry in Elastic Discover](../screenshots/EDR001-02-endpoint-process-telemetry.png)
+
+*Figure 2 — Endpoint process telemetry in Discover, supporting the process event collection validation.*
 
 ## Process investigation
 
@@ -41,6 +49,10 @@ powershell.exe
   └── cmd.exe
        └── whoami.exe
 ```
+
+![Visual process analyzer showing related endpoint processes](../screenshots/EDR001-03-visual-process-analyzer.png)
+
+*Figure 3 — Visual process investigation evidence for the controlled parent-child process chain.*
 
 The direct parent of `whoami.exe` was `cmd.exe`. The original PowerShell session outside this displayed chain was not visible in the Analyzer.
 
