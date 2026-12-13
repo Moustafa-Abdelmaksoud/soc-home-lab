@@ -1,6 +1,6 @@
 # SOC Home Lab
 
-**Security monitoring, detection engineering, network segmentation, firewall telemetry, incident investigation, and operational dashboards with Wazuh, FortiGate, Sysmon, Windows 11, and Kali Linux.**
+**Security monitoring, detection engineering, network segmentation, firewall telemetry, incident investigation, and operational dashboards with Wazuh, FortiGate, Sysmon, Elastic Security, Windows 11, and Kali Linux.**
 
 This repository documents an isolated, authorized Security Operations Center (SOC) home lab. It demonstrates a complete workflow: collect Windows telemetry, develop and test Wazuh detections, investigate controlled adversary simulations, validate recovery, and visualize results using saved SOC dashboards.
 
@@ -12,6 +12,7 @@ This repository documents an isolated, authorized Security Operations Center (SO
 | Detection engineering | **9 exercises (D001–D009)** with tests, rule logic, and limitations |
 | Incident response | **7 investigations (INC-001–INC-007)** with forensic evidence |
 | Firewall investigations | **6 validated exercises (F001–F006)** |
+| Endpoint detection and response | **1 validated exercise (EDR001)** — endpoint telemetry and process investigation |
 | Monitoring | **2 custom Wazuh dashboards, 13 saved panels** |
 | Evidence | **80 screenshots** illustrating telemetry, detection, investigations, and monitoring |
 | ATT&CK | Tactics and techniques mapped to observed lab behaviors |
@@ -21,6 +22,7 @@ This repository documents an isolated, authorized Security Operations Center (SO
 - [Lab Architecture](/architecture/lab-overview.md)
 - [Detection Engineering](/detections/)
 - [FortiGate Firewall Investigations](/firewall/)
+- [Endpoint Detection and Response](/edr/README.md)
 - [Incident Investigations](/incidents/)
 - [SOC Monitoring Dashboards](/dashboards/README.md)
 - [MITRE ATT&CK Mapping](/mitre-attack/README.md)
@@ -119,6 +121,10 @@ The V2 firewall module documents tested segmentation, explicit and implicit deni
 
 [Firewall exercises and evidence](/firewall/README.md)
 
+## Endpoint Detection and Response
+
+[EDR001](/edr/EDR001-endpoint-telemetry-and-process-investigation.md) documents Elastic Agent enrollment, Windows process telemetry in Elastic Security, KQL searches, and visual investigation of a benign PowerShell → CMD → whoami process chain. The Windows lab endpoint uses controlled outbound connectivity through FortiGate to the Elastic Cloud trial.
+
 ## Incident Investigations
 
 Seven investigations reconstruct the activity, explain the observed evidence, and document remediation and verification.
@@ -163,9 +169,10 @@ Dashboard counts depend on the selected time range and retention. An alert count
 - Evidence-based SOC investigation, timeline reconstruction, and recovery verification
 - MITRE ATT&CK technique mapping
 - Building Wazuh security monitoring visualizations
+- Elastic Security endpoint telemetry analysis and visual process investigation
 
 ## Scope and Safety
 
-All attack simulations were authorized and performed inside an isolated lab with test accounts and synthetic data. The public-facing reports focus on detection and defensive analysis; registry hive exports, account secrets, password lists, and sensitive payloads are not part of the published evidence.
+All attack simulations were authorized and performed in the lab with test accounts and synthetic data. For EDR001, the Windows lab endpoint was given restricted outbound access to Elastic Cloud; this exercise used benign commands only. The public-facing reports focus on detection and defensive analysis; registry hive exports, account secrets, password lists, and sensitive payloads are not part of the published evidence.
 
 **Next:** [MITRE ATT&CK mapping](/mitre-attack/README.md) · [Lessons learned](/lessons-learned/README.md)
