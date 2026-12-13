@@ -11,7 +11,7 @@ Deploy an EDR platform, verify Windows process telemetry, and investigate parent
 - Elastic Security Serverless trial with Endpoint Protection Complete.
 - Windows endpoint: `SOC-WINDOWS` (192.168.245.20).
 - Elastic Agent 9.6.0, enrolled in Fleet under `SOC-Windows-Policy`.
-- Elastic Defend integration: `SOC-Windows-EDR`, configured for Data Collection initially.
+- Elastic Defend integration: `SOC-Windows-EDR`, configured using the **Complete EDR** preset.
 - Outbound cloud access through FortiGate with DNS forwarding, NAT and restricted firewall policies. The existing Wazuh and Sysmon environment was retained.
 
 ## Telemetry validation
