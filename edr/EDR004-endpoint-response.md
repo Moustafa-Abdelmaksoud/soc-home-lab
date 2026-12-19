@@ -89,7 +89,9 @@ The analyst reviewed nine response actions, all reported successful:
 | get-file | 1 |
 | Total | 9 |
 
-The release and action-history screenshots were reviewed during the lab but were not among the uploaded repository images. The results are recorded as observed lab outcomes.
+![Response actions history](../screenshots/EDR004-07-response-actions-history.png)
+
+*Figure 7 — All nine response actions reported successful, including isolate and release. The separate post-release connectivity screenshot is not included.*
 
 ## Findings
 
