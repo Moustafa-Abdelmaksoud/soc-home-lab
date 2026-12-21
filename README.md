@@ -12,9 +12,10 @@ This repository documents an isolated, authorized Security Operations Center (SO
 | Detection engineering | **9 exercises (D001–D009)** with tests, rule logic, and limitations |
 | Incident response | **7 investigations (INC-001–INC-007)** with forensic evidence |
 | Firewall investigations | **6 validated exercises (F001–F006)** |
-| Endpoint detection and response | **1 validated exercise (EDR001)** — endpoint telemetry and process investigation |
+| Endpoint detection and response | **4 validated exercises (EDR001–EDR004)** — telemetry, triage, hunting and response |
+| Extended detection and response | **1 validated exercise (XDR001)** — cross-source correlation and case management |
 | Monitoring | **2 custom Wazuh dashboards, 13 saved panels** |
-| Evidence | **80 screenshots** illustrating telemetry, detection, investigations, and monitoring |
+| Evidence | **108 PNG screenshots** illustrating telemetry, detection, investigations, and monitoring |
 | ATT&CK | Tactics and techniques mapped to observed lab behaviors |
 
 ## Explore the Project
@@ -23,6 +24,7 @@ This repository documents an isolated, authorized Security Operations Center (SO
 - [Detection Engineering](/detections/)
 - [FortiGate Firewall Investigations](/firewall/)
 - [Endpoint Detection and Response](/edr/README.md)
+- [Extended Detection and Response](/xdr/README.md)
 - [Incident Investigations](/incidents/)
 - [SOC Monitoring Dashboards](/dashboards/README.md)
 - [MITRE ATT&CK Mapping](/mitre-attack/README.md)
@@ -125,6 +127,12 @@ The V2 firewall module documents tested segmentation, explicit and implicit deni
 
 [EDR001](/edr/EDR001-endpoint-telemetry-and-process-investigation.md) documents Elastic Agent enrollment, Windows process telemetry in Elastic Security, KQL searches, and visual investigation of a benign PowerShell → CMD → whoami process chain. The Windows lab endpoint uses controlled outbound connectivity through FortiGate to the Elastic Cloud trial.
 
+[EDR002–EDR004 and evidence](/edr/README.md) cover alert triage, EICAR prevention, endpoint threat hunting and response actions.
+
+## Extended Detection and Response
+
+[XDR001](/xdr/XDR001-cross-source-alert-correlation.md) documents Windows authentication and Elastic Defend process alert correlation, Attack Discovery, authentication-session and process-entity validation, scoped network hunting, and case closure as an authorized simulation.
+
 ## Incident Investigations
 
 Seven investigations reconstruct the activity, explain the observed evidence, and document remediation and verification.
@@ -170,6 +178,7 @@ Dashboard counts depend on the selected time range and retention. An alert count
 - MITRE ATT&CK technique mapping
 - Building Wazuh security monitoring visualizations
 - Elastic Security endpoint telemetry analysis and visual process investigation
+- Cross-source alert correlation, AI narrative validation, and case management
 
 ## Scope and Safety
 
