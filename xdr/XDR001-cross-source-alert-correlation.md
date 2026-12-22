@@ -34,12 +34,6 @@ sequence by host.name, user.name with maxspan=2m
 
 These are controlled lab rules, not production-ready detections. Failed logons alone do not prove brute force; the discovery rule does not require a shared parent or authentication session.
 
-## Troubleshooting: repeated alerts
-
-An initial view showed 17 alerts despite only two scenario runs. Execution history showed repeated Manual executions, including three consecutive runs creating one alert each at 16:10:39, 16:10:42 and 16:10:45 local time. Two sampled threshold alerts had the same original time (13:51:40.150 UTC) and count (3), but different execution UUIDs and alert UUIDs. The operator confirmed repeatedly selecting Manual run. This supports historical reprocessing as the explanation for the sampled duplicates, not fresh authentication activity. It does not establish the origin of every alert.
-
-Previous alerts were closed and the scenario was repeated; the open-alert view then showed two alerts, one per rule. Closing alerts is workflow cleanup, not a deduplication fix. Execution-history and rule-definition screenshots were reviewed during the exercise but are not included in the published evidence set.
-
 ## Attack Discovery
 
 Elastic grouped the two medium alerts into one potential attack named **Brute Force to Discovery Chain**, involving the same host and user. The generated narrative is an investigation hypothesis, not proof of credential compromise.
